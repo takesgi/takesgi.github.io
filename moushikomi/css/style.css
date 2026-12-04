@@ -624,3 +624,143 @@ body:has(.hero) .site-footer {
 
 /* 本番版：機械による送信よけの欄（人には見えない） */
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* =============================================================
+   デザイン刷新（2026-12-05）
+   - 色は e-education のブランド（濃紺＋強調のオレンジ）にそろえる
+   - UI UX Pro Max の点検項目に合わせる：文字と背景のコントラスト 4.5 以上、
+     押せる所は 44px 以上、動きは 150〜300ms、動きを減らす設定の人には動かさない
+   - 予約の仕組み（js の計算・送信）には触らず、見た目だけをここで上書きする
+   ============================================================= */
+:root {
+  --color-navy: #17325a;        /* ブランドの濃紺（白文字 12.3:1） */
+  --color-navy-dark: #0f1f3d;   /* ヘッダー・帯 */
+  --color-navy-light: #eaf0f8;  /* 選んだ所の地 */
+  --color-accent: #c2410c;      /* 強調のオレンジ（白文字 5.2:1）＝いちばん押してほしいボタン */
+  --color-accent-dark: #9a3412;
+  --color-accent-soft: #fff1e8;
+  --color-bg: #f4f6fa;
+  --color-border: #d3dae4;
+  --radius: 12px;
+  --shadow-card: 0 1px 2px rgba(15, 31, 61, 0.06), 0 4px 14px rgba(15, 31, 61, 0.06);
+  --shadow-raise: 0 2px 4px rgba(15, 31, 61, 0.08), 0 10px 24px rgba(15, 31, 61, 0.10);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+body { -webkit-font-smoothing: antialiased; }
+
+/* ヘッダー：ロゴの代わりに小さな四角のしるし */
+.site-header { background: var(--color-navy-dark); padding: 12px 20px; }
+.site-name { display: flex; align-items: center; gap: 10px; letter-spacing: 0.02em; }
+.site-name::before {
+  content: ""; flex: none; width: 14px; height: 14px; border-radius: 4px;
+  background: var(--color-accent); box-shadow: 6px 6px 0 -1px rgba(255, 255, 255, 0.35);
+}
+
+/* 画面が変わったときだけ、下から少し浮かび上がる */
+.page.is-entering > * { animation: ee-rise 280ms var(--ease) both; }
+.page.is-entering > *:nth-child(2) { animation-delay: 40ms; }
+.page.is-entering > *:nth-child(3) { animation-delay: 80ms; }
+.page.is-entering > *:nth-child(n+4) { animation-delay: 120ms; }
+@keyframes ee-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ボタン */
+.btn { border-radius: 10px; transition: background-color 180ms var(--ease), box-shadow 180ms var(--ease), transform 120ms var(--ease); }
+.btn-primary { background: var(--color-accent); border-color: var(--color-accent); box-shadow: 0 2px 0 var(--color-accent-dark); }
+.btn-primary:hover { background: var(--color-accent-dark); border-color: var(--color-accent-dark); }
+.btn-primary:active, .btn-secondary:active { transform: translateY(1px); box-shadow: none; }
+.btn-secondary { border-color: var(--color-navy); }
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 3px solid #f0b400; outline-offset: 2px;
+}
+
+/* 手順の見出しと進み具合のバー */
+.step-count { font-weight: bold; color: var(--color-navy); }
+.progress { height: 6px; background: #dfe5ee; border-radius: 99px; overflow: hidden; margin: 2px 0 14px; }
+.progress > span { display: block; height: 100%; background: linear-gradient(90deg, var(--color-navy), var(--color-accent)); border-radius: inherit; transition: width 300ms var(--ease); }
+h1 { font-size: 1.5rem; letter-spacing: 0.01em; }
+
+/* ---------- トップ ---------- */
+.hero {
+  position: relative; overflow: hidden; text-align: left;
+  background: radial-gradient(120% 90% at 100% 0%, #2a4d82 0%, transparent 55%), var(--color-navy-dark);
+  color: #fff; border: none; border-radius: 18px; padding: 28px 22px 26px;
+  box-shadow: var(--shadow-raise);
+}
+/* 右上のうすい格子（飾り） */
+.hero::after {
+  content: ""; position: absolute; right: -40px; top: -40px; width: 220px; height: 220px; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+  background-size: 22px 22px; transform: rotate(12deg); border-radius: 24px;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-eyebrow { display: inline-block; margin: 0 0 6px; font-size: 0.9rem; font-weight: bold; color: #ffd8c2; letter-spacing: 0.04em; }
+.hero h1 { color: #fff; font-size: 2.1rem; margin: 0 0 8px; line-height: 1.25; }
+.hero .lead { color: #e6ecf5; }
+.hero .sub { color: #c9d4e4; }
+.hero-points { list-style: none; padding: 0; margin: 4px 0 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-points li {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 10px; font-size: 0.95rem; font-weight: bold;
+  border-radius: 99px; background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.hero-points li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.35); }
+.hero .btn-large { width: 100%; max-width: none; margin: 0 0 10px; font-size: 1.2rem; }
+.hero .notice-plain { color: var(--color-text); }
+.hero .notice-plain a { color: var(--color-navy); }
+@media (min-width: 600px) { .hero { padding: 40px 40px 34px; } .hero h1 { font-size: 2.6rem; } .hero .btn-large { width: auto; min-width: 320px; } }
+
+.section h2 { display: flex; align-items: center; gap: 10px; }
+.section h2::before { content: ""; width: 4px; height: 1.1em; border-radius: 2px; background: var(--color-accent); }
+
+.place-list { display: grid; gap: 10px; }
+.place-list li { display: flex; gap: 14px; align-items: flex-start; margin: 0; padding: 14px 16px; border: 1px solid var(--color-border); box-shadow: var(--shadow-card); }
+.place-icon { flex: none; width: 40px; height: 40px; padding: 6px; border-radius: 10px; color: var(--color-navy); background: var(--color-navy-light); }
+.place-text { min-width: 0; }
+@media (min-width: 720px) { .place-list { grid-template-columns: repeat(3, 1fr); } .place-list li { flex-direction: column; } }
+
+/* ---------- 選ぶカード（講座・場所） ---------- */
+.choice {
+  border: 1.5px solid var(--color-border); box-shadow: var(--shadow-card);
+  transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), background-color 180ms var(--ease);
+}
+.choice:hover { border-color: #9fb0c8; box-shadow: var(--shadow-raise); }
+.choice[aria-checked="true"] { border-color: var(--color-navy); background: var(--color-navy-light); box-shadow: 0 0 0 2px var(--color-navy), var(--shadow-card); }
+.choice::before { transition: background-color 180ms var(--ease), box-shadow 180ms var(--ease); }
+.choice-meta { color: var(--color-accent-dark); }
+
+.tickets table { border-radius: var(--radius); overflow: hidden; border-collapse: separate; border-spacing: 0; border: 1px solid var(--color-border); box-shadow: var(--shadow-card); }
+.tickets th, .tickets td { border: none; border-bottom: 1px solid var(--color-border); padding: 10px 12px; }
+.tickets tbody tr:last-child th, .tickets tbody tr:last-child td { border-bottom: none; }
+
+/* ---------- ③ 日付 ---------- */
+.earliest { border: none; background: var(--color-accent-soft); box-shadow: inset 4px 0 0 var(--color-accent); padding: 16px 18px; }
+.earliest-label { color: var(--color-accent-dark); }
+.calendar { border-spacing: 4px; }
+.cal-day { border-width: 1.5px; border-radius: 10px; transition: border-color 150ms var(--ease), background-color 150ms var(--ease); }
+button.cal-day:hover { background: var(--color-navy-light); }
+.cal-day.is-selected { background: var(--color-navy); border-color: var(--color-navy); color: #fff; }
+.cal-day.is-selected .cal-mark { border-color: #fff; }
+.btn-month { border-width: 1.5px; border-radius: 10px; }
+
+/* ---------- ④ 時間 ---------- */
+.time-btn { border-width: 1.5px; border-radius: 10px; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.time-btn:hover { background: var(--color-navy-light); }
+.time-btn[aria-checked="true"] { background: var(--color-navy); color: #fff; }
+.chosen { border-left: 4px solid var(--color-navy); }
+
+/* ---------- ⑤ 入力・⑥ 確認・⑦ 完了 ---------- */
+.field input, .field textarea { border-width: 1.5px; border-radius: 10px; transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease); }
+.field input:focus, .field textarea:focus { box-shadow: 0 0 0 4px rgba(23, 50, 90, 0.12); }
+.tag-req { background: var(--color-accent); }
+.details, .contact-box { box-shadow: var(--shadow-card); border-radius: var(--radius); }
+.booking-number { background: linear-gradient(135deg, var(--color-navy-dark), var(--color-navy)); border-radius: 16px; box-shadow: var(--shadow-raise); }
+.notice-plain { border-left: 4px solid var(--color-navy); }
+
+/* 選んだ内容 */
+.summary { background: var(--color-navy-dark); }
+@media (min-width: 960px) { .summary { border-radius: 16px; box-shadow: var(--shadow-raise); } .summary-title { color: #ffd8c2; } }
+
+/* 動きを減らす設定の人には、動きを出さない */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

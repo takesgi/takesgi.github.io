@@ -115,6 +115,7 @@ const App = (function () {
       '<button type="button" class="btn-back" data-action="back">‹ 戻る</button>' +
       (index >= 0 ? '<p class="step-count">手順 ' + (index + 1) + ' / ' + STEPS.length + '</p>' : '') +
       '</div>' +
+      (index >= 0 ? '<div class="progress" aria-hidden="true"><span style="width:' + Math.round((index + 1) / STEPS.length * 100) + '%"></span></div>' : '') +
       '<h1>' + STEP_TITLES[step] + '</h1>';
   }
 
@@ -131,15 +132,24 @@ const App = (function () {
     return '<p class="notice-plain">お手数ですが、お電話（' + esc(CONTACT.phone) + '）か、<a href="' + CONTACT.formUrl + '">お問い合わせフォーム</a>からお申し込みください。</p>';
   }
 
+  const ICON = (d) => '<svg class="place-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + '</svg>';
+  const PLACE_ICONS = {
+    office: ICON('<path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/>'),
+    visit: ICON('<path d="M3 16V7h11v9"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>'),
+    online: ICON('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
+  };
+
   // ---------- トップ ----------
 
   function renderTop() {
     const places = PLACES.map((p) =>
-      '<li><span class="place-name">' + esc(p.name) + '</span><span class="place-detail">' + placeDetail(p) + '</span></li>'
+      '<li>' + (PLACE_ICONS[p.id] || '') + '<span class="place-text"><span class="place-name">' + esc(p.name) + '</span><span class="place-detail">' + placeDetail(p) + '</span></span></li>'
     ).join('');
     return '<section class="hero">' +
+      '<p class="hero-eyebrow">パソコン・スマホ・AIの教室</p>' +
       '<h1>' + esc(SCHOOL.name) + '</h1>' +
       '<p class="lead">' + esc(SCHOOL.intro) + '</p>' +
+      '<ul class="hero-points"><li>はじめての相談は無料</li><li>1対1で、その人に合わせて</li><li>事務所・出張・オンライン</li></ul>' +
       (state.loadError
         ? '<p class="notice-plain">いま、空いている時間を読み込めませんでした。</p>' + phoneFallback()
         : (Store.isLoaded()
@@ -502,9 +512,11 @@ const App = (function () {
   let renderedStep = null;
 
   function render() {
-    if (state.step !== renderedStep) document.body.classList.remove('is-typing'); // 画面が変わったら下の帯を戻す
+    const changed = state.step !== renderedStep; // 画面が変わったか（同じ画面で選び直しただけなら false）
+    if (changed) document.body.classList.remove('is-typing'); // 画面が変わったら下の帯を戻す
     renderedStep = state.step;
     appEl.innerHTML = RENDERERS[state.step]();
+    if (changed) { appEl.classList.remove('is-entering'); void appEl.offsetWidth; appEl.classList.add('is-entering'); }
     // 画面上部の切り替えボタン：いまどちらを見ているか
     const isAdmin = state.step === 'admin';
     document.body.classList.toggle('is-admin', isAdmin);
