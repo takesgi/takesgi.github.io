@@ -633,11 +633,11 @@ body:has(.hero) .site-footer {
    - 予約の仕組み（js の計算・送信）には触らず、見た目だけをここで上書きする
    ============================================================= */
 :root {
-  --color-navy: #17325a;        /* ブランドの濃紺（白文字 12.3:1） */
-  --color-navy-dark: #0f1f3d;   /* ヘッダー・帯 */
+  --color-navy: #132f4c;        /* デザインシステム navy-800（白文字 13.6:1） */
+  --color-navy-dark: #0a1d31;   /* デザインシステム navy-900（ヘッダー・帯） */
   --color-navy-light: #eaf0f8;  /* 選んだ所の地 */
-  --color-accent: #c2410c;      /* 強調のオレンジ（白文字 5.2:1）＝いちばん押してほしいボタン */
-  --color-accent-dark: #9a3412;
+  --color-accent: #b4531c;      /* デザインシステム orange-600（白文字 5.0:1）＝いちばん押してほしいボタン */
+  --color-accent-dark: #8f4116;
   --color-accent-soft: #fff1e8;
   --color-bg: #f4f6fa;
   --color-border: #d3dae4;
@@ -683,7 +683,7 @@ h1 { font-size: 1.5rem; letter-spacing: 0.01em; }
 /* ---------- トップ ---------- */
 .hero {
   position: relative; overflow: hidden; text-align: left;
-  background: radial-gradient(120% 90% at 100% 0%, #2a4d82 0%, transparent 55%), var(--color-navy-dark);
+  background: linear-gradient(180deg, var(--color-navy), var(--color-navy-dark)); /* デザインシステム：ロゴと同じ上→下のグラデーションだけ */
   color: #fff; border: none; border-radius: 18px; padding: 28px 22px 26px;
   box-shadow: var(--shadow-raise);
 }
@@ -703,7 +703,7 @@ h1 { font-size: 1.5rem; letter-spacing: 0.01em; }
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 10px; font-size: 0.95rem; font-weight: bold;
   border-radius: 99px; background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.22);
 }
-.hero-points li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.35); }
+.hero-points li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 3px rgba(180, 83, 28, 0.35); }
 .hero .btn-large { width: 100%; max-width: none; margin: 0 0 10px; font-size: 1.2rem; }
 .hero .notice-plain { color: var(--color-text); }
 .hero .notice-plain a { color: var(--color-navy); }
@@ -750,7 +750,7 @@ button.cal-day:hover { background: var(--color-navy-light); }
 
 /* ---------- ⑤ 入力・⑥ 確認・⑦ 完了 ---------- */
 .field input, .field textarea { border-width: 1.5px; border-radius: 10px; transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease); }
-.field input:focus, .field textarea:focus { box-shadow: 0 0 0 4px rgba(23, 50, 90, 0.12); }
+.field input:focus, .field textarea:focus { box-shadow: 0 0 0 4px rgba(19, 47, 76, 0.12); }
 .tag-req { background: var(--color-accent); }
 .details, .contact-box { box-shadow: var(--shadow-card); border-radius: var(--radius); }
 .booking-number { background: linear-gradient(135deg, var(--color-navy-dark), var(--color-navy)); border-radius: 16px; box-shadow: var(--shadow-raise); }
