@@ -37,6 +37,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/moushikomi/')) return; // 申込アプリのページには手を出さない（2026-12-04）
 
   // 画面本体: ネット優先（4秒で諦めて保存済みを表示）
   if (req.mode === 'navigate') {

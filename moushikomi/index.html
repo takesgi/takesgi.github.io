@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="e-education（兵庫県豊岡市）のパソコン・スマホ・AIレッスンのお申し込みページです。">
+  <meta name="theme-color" content="#1f3a5f">
+  <title>e-education レッスンのお申し込み</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <p class="site-name" id="site-name"></p>
+  </header>
+
+  <div class="layout">
+    <!-- 画面はここに js/app.js が描く -->
+    <main class="page" id="app"></main>
+    <!-- 選んだ内容と金額・時間（スマホは下に固定の帯、パソコンは右側） -->
+    <aside class="summary" id="summary" aria-label="選んだ内容" hidden></aside>
+  </div>
+
+  <footer class="site-footer">
+    <p><a href="https://e-education-jp.net/">e-education（兵庫県豊岡市）</a> ／ <a href="https://e-education-jp.net/privacy-policy/">プライバシーポリシー</a></p>
+  </footer>
+
+  <!-- 読みこむ順番に意味がある：データ → 計算 → 保存 → 書き方 → 教室側の画面 → 画面全体 -->
+  <script src="js/data.js"></script>
+  <script src="js/availability.js"></script>
+  <script src="js/price.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
