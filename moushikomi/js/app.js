@@ -155,7 +155,7 @@ const App = (function () {
         : (Store.isLoaded()
           ? '<button type="button" class="btn btn-primary btn-large" data-action="start">申し込む</button>'
           : '<p class="sub">空いている時間を読み込んでいます…</p>')) +
-      '<p class="sub">最初の1回のご相談は無料です（講座ではなく、お話を伺う時間です）。</p>' +
+      '<p class="sub">最初の1回のご相談は無料です（講座ではなく、お話を伺う時間です）。2回目からは1回60分2,000円（税込2,200円）です。</p>' +
       '</section>' +
       '<section class="section"><h2>受けられる場所</h2><ul class="place-list">' + places + '</ul></section>' +
       '<section class="section"><h2>営業時間</h2>' +
